@@ -33,7 +33,7 @@
 | URL | 상태 |
 | --- | --- |
 | `https://www.zuzunza.com/api/v1` | 운영 API 기준 주소입니다. SDK 기본값입니다. |
-| `https://api.zuzunza.com/v1` | 레거시 호스트 이름입니다. 운영 API 주소나 대체 주소로 사용하지 않습니다. |
+| `https://api.zuzunza.com/v1` | 레거시 호스트 이름입니다. 요청 주소로 사용하지 않습니다. |
 
 ### 인증
 
@@ -62,11 +62,11 @@
 
 | 항목 | 버전 |
 | --- | --- |
-| Node.js | 18 이상 (`packages/sdk/package.json`의 `engines`). CI는 Node.js 20을 사용합니다. |
+| Node.js | 18 이상 (`packages/sdk/package.json`의 `engines`) |
 
 ## 설치
 
-이 저장소에는 루트 애플리케이션과 API 서버가 없습니다. SDK 의존성을 설치하고 타입 검사를 실행합니다. 빌드는 `npm run build`로 실행합니다.
+SDK 의존성을 설치하고 타입 검사를 실행합니다.
 
 ```sh
 git clone https://github.com/zukuapp/zuku-api.git
@@ -86,7 +86,7 @@ const client = new ZukuClient({ token: process.env.ZUKU_TOKEN });
 const me = await client.operations.getCurrentUser();
 ```
 
-샌드박스 게임은 `@zuku/sdk/game-bridge`의 `ZukuGameBridge`를 사용합니다. 게임 브리지는 HTTP 요청이나 계정 토큰을 사용하지 않고 ZUKU 호스트와 메시지로 통신합니다.
+샌드박스 게임은 `@zuku/sdk/game-bridge`의 `ZukuGameBridge`를 사용합니다. 게임 브리지는 ZUKU 호스트와 메시지로 통신하므로 계정 토큰이 필요 없습니다.
 
 ### SDK 스크립트
 
